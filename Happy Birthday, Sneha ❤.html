@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday, Sneha ❤️</title>
+<meta name="claude:search" content="A magical, cinematic animated birthday website for someone named Sneha (Bhondu), with a starry-night gift-box opener, a letter from her partner, a photo gallery of real couple and childhood photos, a Banaras-trip memory story, blow-out-the-candles cake interaction, a reveal-a-reason game, floating wish cards, and a final starry love message. Looks like a dreamy purple-and-gold digital birthday scrapbook or interactive greeting card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --midnight:#21152E; --wine:#48243F; --pink:#F4A7BB; --blush:#FFE0E8;
+  --gold:#E8C98A; --lavender:#C8B6E2; --ivory:#FFF8F0; --text:#2c1a33;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+body{margin:0; font-family:Georgia,serif; background:var(--ivory); color:var(--text); overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+section{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; text-align:center; position:relative;}
+h1,h2{font-weight:400;}
+.night{background:radial-gradient(circle at 50% 20%, #3a2550, var(--midnight)); color:var(--ivory); overflow:hidden;}
+.star{position:absolute; background:#fff; border-radius:50%; animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+.petal{position:fixed; top:-20px; font-size:20px; pointer-events:none; animation:fall linear infinite; z-index:1;}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:0;}}
+.btn{background:linear-gradient(135deg,var(--wine),var(--pink)); color:var(--ivory); border:none; padding:14px 32px; border-radius:40px; font-size:1rem; cursor:pointer; box-shadow:0 8px 24px rgba(72,36,63,.4); transition:transform .25s; font-family:Georgia,serif;}
+.btn:hover{transform:scale(1.06);}
+.fade{opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease;}
+.fade.show{opacity:1; transform:translateY(0);}
+#gift{font-size:5rem; cursor:pointer; animation:bob 2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.cake{font-size:5rem; margin:10px;}
+.wish-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; max-width:900px;}
+.wish{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:20px; cursor:pointer; color:var(--ivory); font-size:1rem; transition:transform .3s;}
+.night .wish:hover{transform:translateY(-6px);}
+.wish .reveal{display:none; margin-top:10px; font-style:italic; font-size:.95rem;}
+.wish.open .reveal{display:block;}
+.letter-paper{max-width:560px; background:rgba(255,255,255,.75); border-radius:16px; padding:36px; line-height:1.85; font-size:1.02rem; text-align:left; box-shadow:0 10px 40px rgba(0,0,0,.1); display:none;}
+.letter-paper.open{display:block; animation:unfold .8s ease;}
+@keyframes unfold{from{opacity:0; transform:scaleY(.7); transform-origin:top;} to{opacity:1; transform:scaleY(1);}}
+.gallery{display:flex; gap:20px; overflow-x:auto; max-width:100%; padding:20px 10px; scroll-snap-type:x mandatory;}
+.polaroid{flex:0 0 auto; width:220px; background:#fff; padding:12px 12px 36px; border-radius:6px; box-shadow:0 10px 25px rgba(0,0,0,.25); scroll-snap-align:center; transform:rotate(-2deg);}
+.polaroid:nth-child(even){transform:rotate(2deg);}
+.polaroid img{width:100%; height:260px; object-fit:cover; border-radius:2px; cursor:pointer;}
+.polaroid span{display:block; text-align:center; margin-top:10px; font-size:.9rem; color:var(--wine);}
+#lightbox{position:fixed; inset:0; background:rgba(20,10,30,.92); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:92vw; max-height:85vh; border-radius:8px;}
+#lightbox .close{position:absolute; top:env(safe-area-inset-top,16px); right:16px; color:#fff; font-size:2rem; cursor:pointer;}
+.heart-btn{width:150px; height:150px; border-radius:50%; background:radial-gradient(circle,var(--pink),var(--wine)); color:#fff; border:none; font-size:1rem; cursor:pointer; box-shadow:0 10px 30px rgba(72,36,63,.4);}
+#reasonBox{margin-top:24px; max-width:480px; font-size:1.2rem; min-height:60px; font-style:italic;}
+#secretBtn{position:fixed; bottom:18px; right:18px; z-index:40; background:var(--wine); color:#fff; border:none; border-radius:30px; padding:10px 18px; font-size:.85rem; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.3);}
+#secretOverlay{position:fixed; inset:0; background:rgba(20,10,30,.95); display:none; align-items:center; justify-content:center; z-index:60; padding:20px; text-align:center; color:#fff;}
+#secretOverlay.open{display:flex;}
+#secretOverlay .box{max-width:460px;}
+footer{text-align:center; padding:30px; font-size:.85rem; color:var(--wine); opacity:.7;}
+.story p{max-width:560px; line-height:1.9; font-size:1.05rem;}
+@media (prefers-reduced-motion: reduce){.petal,#gift,.star{animation:none;} .fade{transition:none;}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<section class="night" id="intro">
+  <div id="stars"></div>
+  <h2>Hey, Birthday Girl 🎀</h2>
+  <p style="max-width:460px;">Someone has created a little universe just for you...</p>
+  <div id="gift" onclick="openGift()">🎁</div>
+  <button class="btn" onclick="openGift()">Open Your Surprise 🎁</button>
+</section>
+
+<section class="night" id="hero">
+  <h1 style="font-size:clamp(2rem,6vw,3rem);">HAPPY BIRTHDAY, SNEHA ❤️</h1>
+  <p style="max-width:480px; color:var(--blush);">Today isn't just another day. Today is the celebration of the person who makes my world a little brighter.</p>
+  <div class="cake">🎂🕯️🕯️🕯️</div>
+  <p id="wishText">Make a wish, beautiful! ✨</p>
+  <button class="btn" onclick="blowCandles()">Blow Out the Candles 🕯️</button>
+</section>
+
+<section id="letterSec">
+  <h2>A Little Letter, Just for You</h2>
+  <div id="gift2" style="font-size:3.5rem; cursor:pointer;" onclick="document.getElementById('letter').classList.add('open')">💌</div>
+  <p style="font-style:italic;">Tap to read my letter</p>
+  <div class="letter-paper" id="letter">
+    To my favourite person,<br><br>
+    Happy Birthday, my love! ❤️<br><br>
+    I honestly don't know how to put into words how special you are to me.<br><br>
+    Today, I just want you to pause for a moment and realise how wonderful you are. Your smile, your little expressions, your laughter, your beautiful heart, and all those little things that make you <em>you</em>.<br><br>
+    I hope life gives you countless reasons to smile. I hope you achieve everything your heart dreams of. I hope you always find the strength to overcome difficult days and the courage to chase everything you deserve.<br><br>
+    And I hope you never forget that you are appreciated, admired, and loved.<br><br>
+    Thank you for being a beautiful part of my life. If I could make one birthday wish for you, it would be that you get to experience the happiness you bring into the lives of people around you.<br><br>
+    You deserve the softest love, the biggest smiles, the most beautiful memories, and every little happiness life has to offer.<br><br>
+    Happy Birthday once again, my beautiful girl.<br><br>
+    With all my love,<br>Your favourite person. ❤️
+  </div>
+</section>
+
+<section class="story" style="background:var(--blush);">
+  <h2>A Memory I Keep Going Back To</h2>
+  <p>That first train journey to Banaras &mdash; the two of us, half-asleep and half-excited, watching the country go by.</p>
+  <p>Wandering through those narrow lanes with no real plan, just you and me and the city around us.</p>
+  <p>Holding your hand the whole way, not wanting to lose you in the crowd, not wanting to let go even if I wouldn't.</p>
+  <p>Standing in that long queue for darshan at the mandir, tired feet and full hearts, waiting together for something we both believed in.</p>
+  <p style="font-weight:bold; margin-top:10px;">Of everything we've done, that trip is the one I keep returning to. Just you, me, and Banaras. ❤️</p>
+</section>
+
+<section id="gallery">
+  <h2>Some Pictures, A Thousand Feelings...</h2>
+  <div class="gallery">
+    <div class="polaroid"><img src="/img1.png" onclick="openLightbox(this.src)"><span>Long before I knew you, the world was already lucky to have you.</span></div>
+    <div class="polaroid"><img src="/img2.jpg" onclick="openLightbox(this.src)"><span>My favourite notification.</span></div>
+    <div class="polaroid"><img src="/img3.jpg" onclick="openLightbox(this.src)"><span>If happiness had a face...</span></div>
+    <div class="polaroid"><img src="/img4.jpg" onclick="openLightbox(this.src)"><span>A moment worth keeping forever.</span></div>
+    <div class="polaroid"><img src="/img6.jpg" onclick="openLightbox(this.src)"><span>The prettiest part of my gallery.</span></div>
+    <div class="polaroid"><img src="/img7.jpg" onclick="openLightbox(this.src)"><span>My favourite smile.</span></div>
+  </div>
+</section>
+<div id="lightbox" onclick="this.classList.remove('open')"><span class="close">&times;</span><img id="lightboxImg"></div>
+
+<section id="reasons">
+  <h2>100 Little Reasons Why You Are So Special</h2>
+  <button class="heart-btn" onclick="showReason()">Reveal a Reason 💗</button>
+  <div id="reasonBox">Tap the heart...</div>
+</section>
+
+<section class="night" id="wishes">
+  <h2>Things I Wish for You...</h2>
+  <div class="wish-cards">
+    <div class="wish" onclick="this.classList.toggle('open')">🌸 Happiness<div class="reveal">May your days be filled with genuine smiles and beautiful surprises.</div></div>
+    <div class="wish" onclick="this.classList.toggle('open')">🌙 Peace<div class="reveal">May your heart always find peace, even on the most difficult days.</div></div>
+    <div class="wish" onclick="this.classList.toggle('open')">✨ Success<div class="reveal">May every dream you quietly carry become a beautiful reality.</div></div>
+    <div class="wish" onclick="this.classList.toggle('open')">❤️ Love<div class="reveal">May you always feel appreciated, understood, respected, and loved.</div></div>
+    <div class="wish" onclick="this.classList.toggle('open')">🦋 Growth<div class="reveal">May you keep becoming the person you've always dreamed of being.</div></div>
+    <div class="wish" onclick="this.classList.toggle('open')">🎀 Adventures<div class="reveal">May life surprise you with unforgettable experiences and beautiful memories.</div></div>
+  </div>
+</section>
+
+<section class="night" id="final">
+  <h2>Before You Go...</h2>
+  <p style="max-width:540px; color:var(--blush); line-height:1.8;">On your birthday, I just want you to know something. You are not just another person in my life. You are someone whose happiness matters to me, whose smile makes my day better, and whose existence makes this world a little more beautiful.</p>
+  <p style="max-width:540px; color:var(--blush); line-height:1.8;">Never stop smiling. Never stop dreaming. Never stop being the incredible person you are, Bhondu.</p>
+  <h2 style="margin-top:6px;">Happy Birthday, My Love! ❤️</h2>
+  <p style="font-size:1.1rem; margin-top:16px;">THE WORLD IS LUCKY TO HAVE YOU. BUT I'M EVEN LUCKIER. ❤️</p>
+  <p style="font-style:italic; color:var(--gold);">Forever your biggest admirer. 💌</p>
+</section>
+
+<footer>made with a whole heart, for Sneha.</footer>
+
+<button id="secretBtn" onclick="document.getElementById('secretOverlay').classList.add('open')">One Last Surprise? 👀</button>
+<div id="secretOverlay" onclick="this.classList.remove('open')">
+  <div class="box">
+    <div style="font-size:3rem;">💖</div>
+    <p>A secret just for you: every single day since Banaras, you've been my favourite part of it. Happy Birthday, Bhondu. This whole little universe exists because of you.</p>
+  </div>
+</div>
+
+<script>
+for(let i=0;i<60;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2+1;
+  s.style.width=sz+'px'; s.style.height=sz+'px';
+  s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*90+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  document.getElementById('stars').appendChild(s);
+}
+const emojis=['🌹','❤️','✨'];
+for(let i=0;i<16;i++){
+  const p=document.createElement('div'); p.className='petal'; p.textContent=emojis[i%3];
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(9+Math.random()*10)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  p.style.fontSize=(14+Math.random()*14)+'px';
+  document.getElementById('petals').appendChild(p);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');}),{threshold:.2});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+function openGift(){ document.getElementById('hero').scrollIntoView({behavior:'smooth'}); }
+
+function blowCandles(){
+  document.querySelector('.cake').textContent='🎂';
+  document.getElementById('wishText').textContent='May every little wish hidden inside your heart come true. ❤️';
+}
+
+function openLightbox(src){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+const reasons=["Your beautiful smile.","Your laugh.","Your adorable expressions.","Your voice.","Your kindness.","Your beautiful heart.","Your unique personality.","The way you make ordinary moments special.","Your determination.","Simply being yourself.","The way you hold my hand without thinking about it.","Your curiosity about everything.","How you light up a room without trying.","Your honesty, even when it's hard.","The way you say my name.","How you make me want to be better.","Your patience with me.","How you care for people around you.","How safe I feel with you.","The little things you remember about me.","Your strength on hard days.","How you see the best in people.","The way you get excited over small things.","Your sense of humour.","How you make a place feel like home.","Your eyes when you're really listening.","Your hugs.","Every single ordinary day with you.","The way you looked wandering through Banaras.","Your hand finding mine without asking."];
+let last=-1;
+function showReason(){
+  let i; do{i=Math.floor(Math.random()*reasons.length);}while(i===last && reasons.length>1);
+  last=i;
+  document.getElementById('reasonBox').textContent=reasons[i];
+}
+</script>
+</body>
+</html>
